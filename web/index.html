@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG 知识库问答 Agent</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>RAG Agent</h1>
+                <p class="subtitle">知识库问答助手</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>知识库管理</h3>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" multiple accept=".txt,.md,.markdown,.pdf" hidden>
+                    <button class="btn btn-upload" onclick="document.getElementById('fileInput').click()">
+                        上传文档
+                    </button>
+                    <p class="hint">支持 TXT / PDF / Markdown</p>
+                </div>
+                <div class="url-input">
+                    <input type="text" id="urlInput" placeholder="输入网页 URL...">
+                    <button class="btn btn-small" onclick="ingestUrl()">导入</button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>知识库状态</h3>
+                <div id="stats" class="stats-box">加载中...</div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button class="btn btn-outline" onclick="resetChat()">清空对话</button>
+                <button class="btn btn-outline" onclick="clearKnowledgeBase()">清空知识库</button>
+            </div>
+        </aside>
+
+        <!-- 主聊天区 -->
+        <main class="chat-area">
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome">
+                    <h2>RAG 知识库问答 Agent</h2>
+                    <p>上传文档到知识库，然后开始提问。</p>
+                    <div class="quick-actions">
+                        <button class="chip" onclick="quickAsk('这个知识库包含什么内容？')">知识库包含什么？</button>
+                        <button class="chip" onclick="quickAsk('请总结一下主要信息')">总结主要信息</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <textarea id="userInput" placeholder="输入问题，按 Enter 发送..." rows="1"></textarea>
+                    <button class="btn btn-send" id="sendBtn" onclick="sendMessage()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 上传状态提示 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
