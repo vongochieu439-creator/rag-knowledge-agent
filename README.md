@@ -1,6 +1,6 @@
 # RAG Knowledge Base Agent
 
-一个适合学习和面试讲解的 RAG 知识库问答项目，覆盖文档加载、文本分块、向量化、Chroma 检索、LLM 生成和 Web UI 上传问答。
+一个 RAG 知识库问答项目，覆盖文档加载、文本分块、向量化、Chroma 检索、LLM 生成和 Web UI 上传问答。
 
 ## Features
 
